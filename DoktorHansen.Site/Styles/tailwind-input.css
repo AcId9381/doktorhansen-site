@@ -1,0 +1,20 @@
+@import "themes.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#stack-table.wrapped td.stack-line {
+    @apply whitespace-pre-wrap break-words;
+}
+
+#stack-table.scrolling td.stack-line {
+    @apply whitespace-pre overflow-x-auto;
+}
+
+@layer utilities {
+    @keyframes fade-in { from { opacity: 0; transform: translateY(-4px) } to { opacity: 1; transform: translateY(0) } }
+    @keyframes fade-out { from { opacity: 1; transform: translateY(0) } to { opacity: 0; transform: translateY(-4px) } }
+    .animate-fade-in { animation: fade-in .18s ease-out both }
+    .animate-fade-out { animation: fade-out .18s ease-in both }
+}

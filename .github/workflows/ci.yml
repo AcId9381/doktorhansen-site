@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Node is needed because the Site build runs the Tailwind MSBuild target
+      # (npm ci + npx tailwindcss). Match the Dockerfile's Node 20.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: DoktorHansen.Site/package-lock.json
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore DoktorHansen.sln
+
+      - name: Build
+        run: dotnet build DoktorHansen.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test DoktorHansen.sln --configuration Release --no-build --verbosity normal

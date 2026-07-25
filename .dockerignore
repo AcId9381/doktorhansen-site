@@ -1,0 +1,45 @@
+# Build context excludes — keep the image build lean and reproducible.
+# Lives at the solution root; DoktorHansen.Site.csproj links it as ../.dockerignore.
+
+# Version control & CI
+.git
+.github
+.gitignore
+.gitattributes
+
+# IDE / editor
+.vs
+.idea
+*.user
+*.suo
+.editorconfig
+
+# Build outputs (rebuilt inside the image)
+**/bin
+**/obj
+**/out
+**/TestResults
+coverage
+coveragereport
+.dotCover
+
+# Node / generated Tailwind (rebuilt inside the image)
+**/node_modules
+**/wwwroot/css/tailwind.css
+**/wwwroot/css/tailwind.css.map
+npm-debug.log*
+
+# Test projects are not needed to publish the site
+**/*.Test
+**/*.Tests
+DoktorHansen.Site.Test
+
+# Deployment assets (not needed inside the image)
+deploy
+Dockerfile
+.dockerignore
+docker-compose*
+
+# Misc
+**/.env
+*.log

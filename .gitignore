@@ -1,0 +1,98 @@
+### OS junk
+.DS_Store
+Thumbs.db
+
+### Git / tooling
+*.orig
+*.rej
+
+### Rider / ReSharper / IntelliJ
+# Ignore everything in .idea by default
+.idea/*
+# Allow .idea’s own .gitignore
+!.idea/.gitignore
+# Allow shared external tool definitions
+!.idea/**/externalTools/
+!.idea/**/externalTools/*
+
+# Rider solution/project artifacts
+*.sln.iml
+_ReSharper*/
+_ReSharper.Caches/
+*.DotSettings.user
+
+### Visual Studio
+.vs/
+*.user
+*.suo
+
+### Build outputs (all projects)
+**/bin/
+**/obj/
+**/out/
+
+### ASP.NET Core static web assets caches
+**/wwwroot/lib/
+**/obj/**/staticwebassets/
+**/obj/**/scopedcss/
+**/obj/**/scopedcss/**/bundle/
+**/obj/**/scopedcss/**/projectbundle/
+
+### Node / Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+
+# Ignore generated Tailwind CSS
+**/wwwroot/css/tailwind.css
+**/wwwroot/css/tailwind.css.map
+
+# C# XML documentation output
+*.xml
+!docs/**/*.xml
+!dotcover-config.xml
+!.run/*.xml
+
+### Coverage & test artifacts
+TestResults/
+**/TestResult.xml
+coverage/
+coveragereport/
+*.coverage
+*.coveragexml
+*.dcvr
+.dotCover/
+
+### Logs & temp
+*.log
+logs/
+**/Logs/
+tmp/
+temp/
+
+### Docker
+**/Dockerfile*
+**/docker-compose*
+.dockerignore
+# ...but DO track the deployment image files at the repo root:
+!/Dockerfile
+!/.dockerignore
+
+### Azure/Helm
+**/azds.yaml
+**/charts/
+**/secrets.dev.yaml
+**/values.dev.yaml
+
+### Misc
+**/.env
+**/.project
+**/.settings
+**/.toolstarget
+
+### Claude Code
+# Share project-level settings (.claude/settings.json), keep personal overrides local
+.claude/settings.local.json

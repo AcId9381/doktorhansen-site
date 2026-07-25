@@ -1,0 +1,94 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "About";
+}
+
+<article class="mx-auto max-w-3xl">
+    <header class="border-b border-chrome pb-8">
+        <h1 class="text-3xl font-bold text-indigo-600 dark:text-indigo-400">DoktorHansen</h1>
+        <p class="mt-2 text-lg text-muted">Software Developer &middot; Computer Scientist</p>
+
+        <div class="mt-2 mb-4 flex flex-wrap gap-3 font-mono text-sm">
+            <a href="https://github.com/AcId9381" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-lg border border-chrome px-3 py-1.5 text-body hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                <partial name="Icons/_GitHub"/>
+                /AcId9381
+            </a>
+            <a href="https://www.linkedin.com/in/mhansen90/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 rounded-lg border border-chrome px-3 py-1.5 text-body hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                <partial name="Icons/_LinkedIn"/>
+                /in/mhansen90
+            </a>
+        </div>
+    </header>
+
+    <section class="mt-4 space-y-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
+        <p>
+            I'm a software developer and computer scientist based in northern Denmark. I hold an
+            MSc in Computer Science from Aalborg University, where my work centred on
+            <span class="font-medium text-body">formal methods</span> for distributed and embedded
+            systems &mdash; reasoning rigorously about how software behaves.
+        </p>
+        <p>
+            Today I build software professionally and enjoy turning hard problems into reliable,
+            well-tested systems. If you're a potential employer or collaborator, the highlights are below;
+            the code is on <a href="https://github.com/AcId9381" target="_blank" rel="noopener noreferrer"
+               class="text-indigo-600 dark:text-indigo-400 underline underline-offset-2">GitHub</a>
+            and the full history on <a href="https://www.linkedin.com/in/mhansen90/" target="_blank" rel="noopener noreferrer"
+               class="text-indigo-600 dark:text-indigo-400 underline underline-offset-2">LinkedIn</a>.
+        </p>
+    </section>
+
+    <section class="mt-8">
+        <h2 class="text-xl font-semibold text-body">What I'm doing now</h2>
+        <p class="mt-2 leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <span class="font-medium text-body">Software Developer at Saphe A/S</span> (Aalborg, hybrid) since
+            September 2024. Saphe runs a subscription-based
+            <a href="https://saphe.com/hardware" target="_blank" rel="noopener noreferrer"
+               class="text-indigo-600 dark:text-indigo-400 underline underline-offset-2">traffic-alarm</a>
+            service: small in-car devices that warn drivers in real time about what's on the road ahead
+            &mdash; speed traps, queues, and slow-moving traffic &mdash; helping them stay aware and drive
+            more safely. I'm on the backend / cloud team, where I maintain and build new features across a
+            C#/.NET microservice architecture. The services are containerized with Docker and run on a
+            Google Kubernetes Engine (GKE) cluster, communicating over gRPC. My work also involves DevOps tasks such as
+            deployments, monitoring, CI/CD pipeline configuration in Azure DevOps, and cluster configuration.
+        </p>
+    </section>
+
+    <section class="mt-8">
+        <h2 class="text-xl font-semibold text-body">Background</h2>
+        <p class="mt-2 leading-relaxed text-zinc-700 dark:text-zinc-300">
+            Before Saphe I spent roughly four years at <span class="font-medium text-body">Netcompany</span>
+            (2020&ndash;2024), progressing from IT consultant to Senior Architect and Senior Specialist. There I
+            built and maintained software largely for the Danish healthcare sector &mdash; including the Danish
+            Medicines Agency's Dynamics CRM platform and an integration to the European Medicines Agency's
+            EU medicines database, and earlier the national pandemic-response apps (Coronapas and Smittestop).
+            Before industry I researched formal verification at Aalborg University (2015&ndash;2020).
+        </p>
+    </section>
+
+    <section class="mt-8">
+        <h2 class="text-xl font-semibold text-body">Skills</h2>
+        <ul class="mt-3 flex flex-wrap gap-2 font-mono text-xs">
+            @foreach (var skill in new[] { "C# / .NET", "gRPC", "Docker", "Kubernetes / GKE", "Azure DevOps", "SQL & NoSQL", "Python", "Java", "C / C++", "Linux" })
+            {
+                <li class="rounded-md border border-chrome px-2.5 py-1 text-muted">@skill</li>
+            }
+        </ul>
+    </section>
+
+    <section class="mt-8">
+        <h2 class="text-xl font-semibold text-body">Languages</h2>
+        <p class="mt-2 text-zinc-700 dark:text-zinc-300">Danish (native) &middot; English (fluent)</p>
+    </section>
+
+    <section class="mt-8">
+        <h2 class="text-xl font-semibold text-body">Beyond code</h2>
+        <ul class="mt-3 space-y-2 leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <li><span class="font-medium text-body">Sailing</span> &mdash; currently training for my Danish Certificate of Sailing Proficiency (<em>duelighedsbevis</em>), with a dream of one day sailing around the world.</li>
+            <li><span class="font-medium text-body">Scuba diving</span> &mdash; PADI Advanced Open Water Diver.</li>
+            <li><span class="font-medium text-body">Travelling</span> &mdash; recently Indonesia (Bali), Thailand (Phuket) and the Philippines; Sri Lanka is next, in early 2027.</li>
+            <li><span class="font-medium text-body">Chess, gaming</span>, and tinkering with my own hobby software projects (like this site).</li>
+        </ul>
+    </section>
+</article>

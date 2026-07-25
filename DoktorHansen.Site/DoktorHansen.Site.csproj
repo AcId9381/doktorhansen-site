@@ -1,0 +1,77 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+        <RootNamespace>DoktorHansen.Site</RootNamespace>
+        <AssemblyName>DoktorHansen.Site</AssemblyName>
+        <TailwindInput>$(MSBuildProjectDirectory)\Styles\tailwind-input.css</TailwindInput>
+        <TailwindOutput>$(MSBuildProjectDirectory)\wwwroot\css\tailwind.css</TailwindOutput>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
+        <DocumentationFile>$(OutputPath)$(AssemblyName).xml</DocumentationFile>
+        <!-- Dev-time store for the OIDC client secret (Oidc:ClientSecret). The
+             GUID is fixed so `dotnet user-secrets` resolves the same store on
+             every machine. Only the id is committed — the secret never is. In
+             Production the secret is supplied via the Oidc__ClientSecret env var
+             (k8s Secret). See docs/authentication.md. -->
+        <UserSecretsId>2a5470fd-ee05-47a0-95a1-61d47a6d6bf8</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Content Include="..\.dockerignore">
+            <Link>.dockerignore</Link>
+        </Content>
+        <Content Update="Styles\themes.css">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <Content Include="..\docs\swagger-setup.md">
+          <Link>swagger-setup.md</Link>
+        </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AppSettings.DependentUpon" Version="0.1.0" />
+        <PackageReference Include="Hellang.Middleware.ProblemDetails" Version="6.5.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.*" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="9.0.9" />
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Libraries\DoktorHansen.Common\DoktorHansen.Common.csproj" />
+        <ProjectReference Include="..\Libraries\DoktorHansen.WebInfra\DoktorHansen.WebInfra.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Include="DoktorHansen.Common.Extensions" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <TailwindExtra Include="$(MSBuildProjectDirectory)\Styles\**\*.css" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Filters\" />
+    </ItemGroup>
+
+    <Target Name="EnsureNodeModules" Condition="!Exists('$(MSBuildProjectDirectory)\node_modules')" BeforeTargets="TailwindBuild">
+        <Message Importance="high" Text="node_modules not found — running 'npm ci'..." />
+        <Exec Command="npm ci" WorkingDirectory="$(MSBuildProjectDirectory)" />
+    </Target>
+
+    <Target Name="TailwindBuild" BeforeTargets="Build"
+            Inputs="$(TailwindInput);@(TailwindExtra)"
+            Outputs="$(TailwindOutput)">
+        <Message Importance="high" Text="Building Tailwind → $(TailwindOutput)" />
+        <Exec Command="npx tailwindcss -i &quot;$(TailwindInput)&quot; -o &quot;$(TailwindOutput)&quot; --minify"
+              WorkingDirectory="$(MSBuildProjectDirectory)" />
+    </Target>
+
+    <Target Name="TailwindPublish" BeforeTargets="Publish">
+        <CallTarget Targets="TailwindBuild" />
+    </Target>
+
+</Project>

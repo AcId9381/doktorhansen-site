@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  dotcover-config.xml
+  Minimal configuration to run coverage for the whole solution via `dotnet test`
+  while excluding test projects and common test/support assemblies from coverage.
+-->
+<AnalyseParams>
+  <!-- What to run under coverage -->
+  <TargetExecutable>dotnet</TargetExecutable>
+  <TargetArguments>test DoktorHansen.sln --nologo</TargetArguments>
+  <WorkingDir>./</WorkingDir>
+
+  <!-- Include everything by default -->
+  <Filters>
+    <IncludeFilters>
+      <Filter ModuleMask="*" />
+    </IncludeFilters>
+
+    <!-- Exclude test assemblies, test frameworks, and optional infrastructure libs -->
+    <ExcludeFilters>
+      <!-- Test projects by naming convention -->
+      <Filter ModuleMask="*Tests*" />
+      <Filter ModuleMask="*.Test*" />
+
+      <!-- Common test frameworks -->
+      <Filter ModuleMask="xunit.*" />
+      <Filter ModuleMask="FluentAssertions*" />
+      <Filter ModuleMask="NSubstitute*" />
+
+      <!-- Optionally exclude BCL / Microsoft assemblies (uncomment if desired) -->
+      <!-- <Filter ModuleMask="System.*" /> -->
+      <!-- <Filter ModuleMask="Microsoft.*" /> -->
+    </ExcludeFilters>
+  </Filters>
+
+  <!-- Honor attributes that mark code as generated / excluded from coverage -->
+  <AttributeFilters>
+    <AttributeFilter>System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverageAttribute</AttributeFilter>
+    <AttributeFilter>System.CodeDom.Compiler.GeneratedCodeAttribute</AttributeFilter>
+    <AttributeFilter>Microsoft.CodeAnalysis.EmbeddedAttribute</AttributeFilter>
+  </AttributeFilters>
+
+  <!-- Optional: Set true to merge results into an existing snapshot when using dotCover cover -->
+  <MergeWith/>
+</AnalyseParams>

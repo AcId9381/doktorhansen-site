@@ -1,0 +1,182 @@
+/* wwwroot/css/themes.css */
+
+/*
+ * Theme model: data-theme = `${family}-${mode}` (e.g. "gruvbox-dark").
+ * Every family defines a -light and a -dark block exposing the SAME CSS-var
+ * set below. The footer picker chooses the family; the header toggle chooses
+ * the mode. The `dark` class (Tailwind darkMode: 'class') follows the mode,
+ * not the family. See wwwroot/js/site.js + Views/Shared/_ThemeBootstrap.cshtml.
+ *
+ * Var set (per block):
+ *   --bg-page / --bg-header / --bg-card / --bg-footer
+ *   --border-chrome / --ring-chrome
+ *   --text-body / --text-muted
+ *   --prompt-symbol / --prompt-user / --prompt-host / --prompt-path
+ */
+
+/* ── Solarized (Ethan Schoonover) ─────────────────────────────── */
+:root[data-theme="solarized-light"] {
+    --bg-page:        #eee8d5; /* base2 */
+    --bg-header:      #fdf6e3; /* base3 */
+    --bg-card:        #fdf6e3; /* base3 */
+    --bg-footer:      #eee8d5; /* base2 */
+
+    --border-chrome:  #93a1a1; /* base1 */
+    --ring-chrome:    #93a1a1;
+
+    --text-body:      #657b83; /* base00 */
+    --text-muted:     #586e75; /* base01 */
+
+    --prompt-symbol:  #657b83; /* base00 */
+    --prompt-user:    #2aa198; /* cyan */
+    --prompt-host:    #b58900; /* yellow */
+    --prompt-path:    #268bd2; /* blue */
+}
+
+:root[data-theme="solarized-dark"] {
+    --bg-page:        #073642; /* base02 */
+    --bg-header:      #002b36; /* base03 */
+    --bg-card:        #002b36; /* base03 */
+    --bg-footer:      #073642; /* base02 */
+
+    --border-chrome:  rgba(88, 110, 117, 0.40); /* base01 */
+    --ring-chrome:    rgba(88, 110, 117, 0.40);
+
+    --text-body:      #839496; /* base0 */
+    --text-muted:     #839496;
+
+    --prompt-symbol:  #839496; /* base0 */
+    --prompt-user:    #2aa198; /* cyan */
+    --prompt-host:    #b58900; /* yellow */
+    --prompt-path:    #268bd2; /* blue */
+}
+
+/* ── Gruvbox (morhetz) ────────────────────────────────────────── */
+:root[data-theme="gruvbox-light"] {
+    --bg-page:        #ebdbb2; /* light bg1 */
+    --bg-header:      #fbf1c7; /* light bg0 */
+    --bg-card:        #fbf1c7; /* light bg0 */
+    --bg-footer:      #ebdbb2; /* light bg1 */
+
+    --border-chrome:  #bdae93; /* light bg3 */
+    --ring-chrome:    #bdae93;
+
+    --text-body:      #3c3836; /* light fg1 */
+    --text-muted:     #665c54; /* light fg3 */
+
+    --prompt-symbol:  #3c3836; /* light fg1 */
+    --prompt-user:    #427b58; /* faded aqua */
+    --prompt-host:    #b57614; /* faded yellow */
+    --prompt-path:    #076678; /* faded blue */
+}
+
+:root[data-theme="gruvbox-dark"] {
+    --bg-page:        #32302f; /* dark bg0_s */
+    --bg-header:      #282828; /* dark bg0 */
+    --bg-card:        #282828; /* dark bg0 */
+    --bg-footer:      #32302f; /* dark bg0_s */
+
+    --border-chrome:  rgba(146, 131, 116, 0.35); /* gray */
+    --ring-chrome:    rgba(146, 131, 116, 0.35);
+
+    --text-body:      #ebdbb2; /* dark fg1 */
+    --text-muted:     #a89984; /* dark fg4 */
+
+    --prompt-symbol:  #ebdbb2; /* dark fg1 */
+    --prompt-user:    #8ec07c; /* bright aqua */
+    --prompt-host:    #fabd2f; /* bright yellow */
+    --prompt-path:    #83a598; /* bright blue */
+}
+
+/* ── Catppuccin (Latte / Mocha) ───────────────────────────────── */
+:root[data-theme="catppuccin-light"] { /* Latte */
+    --bg-page:        #e6e9ef; /* mantle */
+    --bg-header:      #eff1f5; /* base */
+    --bg-card:        #eff1f5; /* base */
+    --bg-footer:      #e6e9ef; /* mantle */
+
+    --border-chrome:  #bcc0cc; /* surface1 */
+    --ring-chrome:    #bcc0cc;
+
+    --text-body:      #4c4f69; /* text */
+    --text-muted:     #6c6f85; /* subtext0 */
+
+    --prompt-symbol:  #4c4f69; /* text */
+    --prompt-user:    #179299; /* teal */
+    --prompt-host:    #df8e1d; /* yellow */
+    --prompt-path:    #1e66f5; /* blue */
+}
+
+:root[data-theme="catppuccin-dark"] { /* Mocha */
+    --bg-page:        #181825; /* mantle */
+    --bg-header:      #1e1e2e; /* base */
+    --bg-card:        #1e1e2e; /* base */
+    --bg-footer:      #181825; /* mantle */
+
+    --border-chrome:  rgba(108, 112, 134, 0.40); /* overlay0 */
+    --ring-chrome:    rgba(108, 112, 134, 0.40);
+
+    --text-body:      #cdd6f4; /* text */
+    --text-muted:     #a6adc8; /* subtext0 */
+
+    --prompt-symbol:  #cdd6f4; /* text */
+    --prompt-user:    #94e2d5; /* teal */
+    --prompt-host:    #f9e2af; /* yellow */
+    --prompt-path:    #89b4fa; /* blue */
+}
+
+/* ── Everforest (sainnhe) ─────────────────────────────────────── */
+:root[data-theme="everforest-light"] { /* medium */
+    --bg-page:        #f4f0d9; /* light bg1 */
+    --bg-header:      #fdf6e3; /* light bg0 */
+    --bg-card:        #fdf6e3; /* light bg0 */
+    --bg-footer:      #f4f0d9; /* light bg1 */
+
+    --border-chrome:  #e0dcc7; /* light bg4 */
+    --ring-chrome:    #e0dcc7;
+
+    --text-body:      #5c6a72; /* light fg */
+    --text-muted:     #829181; /* light grey1 */
+
+    --prompt-symbol:  #5c6a72; /* light fg */
+    --prompt-user:    #35a77c; /* aqua */
+    --prompt-host:    #dfa000; /* yellow */
+    --prompt-path:    #3a94c5; /* blue */
+}
+
+:root[data-theme="everforest-dark"] { /* medium */
+    --bg-page:        #343f44; /* dark bg1 */
+    --bg-header:      #2d353b; /* dark bg0 */
+    --bg-card:        #2d353b; /* dark bg0 */
+    --bg-footer:      #343f44; /* dark bg1 */
+
+    --border-chrome:  rgba(133, 146, 137, 0.35); /* grey1 */
+    --ring-chrome:    rgba(133, 146, 137, 0.35);
+
+    --text-body:      #d3c6aa; /* dark fg */
+    --text-muted:     #9da9a0; /* dark grey2 */
+
+    --prompt-symbol:  #d3c6aa; /* dark fg */
+    --prompt-user:    #83c092; /* aqua */
+    --prompt-host:    #dbbc7f; /* yellow */
+    --prompt-path:    #7fbbb3; /* blue */
+}
+
+/* ── Semantic Utilities ───────────────────────────────────────── */
+@layer utilities {
+    .bg-page     { background-color: var(--bg-page); }
+    .bg-header   { background-color: var(--bg-header); }
+    .bg-card     { background-color: var(--bg-card); }
+    .bg-footer   { background-color: var(--bg-footer); }
+
+    .text-body   { color: var(--text-body); }
+    .text-muted  { color: var(--text-muted); }
+
+    .border-chrome { border-color: var(--border-chrome); }
+    .ring-chrome   { --tw-ring-color: var(--ring-chrome); }
+
+    .prompt-symbol { color: var(--prompt-symbol); }
+    .prompt-user   { color: var(--prompt-user); }
+    .prompt-host   { color: var(--prompt-host); }
+    .prompt-path   { color: var(--prompt-path); }
+}

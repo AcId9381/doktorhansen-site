@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <!-- Choose ONE of the following options to bring in DoktorHansen.WebInfra -->
+
+  <!-- Option A: Project reference (same solution) -->
+  <!--
+  <ItemGroup>
+    <ProjectReference Include="..\..\Libraries\DoktorHansen.WebInfra\DoktorHansen.WebInfra.csproj" />
+  </ItemGroup>
+  -->
+
+  <!-- Option B: NuGet package (if published) -->
+  <!--
+  <ItemGroup>
+    <PackageReference Include="DoktorHansen.WebInfra" Version="x.y.z" />
+  </ItemGroup>
+  -->
+</Project>

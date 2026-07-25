@@ -1,0 +1,84 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoktorHansen.Site", "DoktorHansen.Site\DoktorHansen.Site.csproj", "{73291A1F-BE8B-4C1D-88AF-5B6B76ACB3F3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Libraries", "Libraries", "{7EA8E1E8-5676-4D25-AB05-C257C773A147}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoktorHansen.Common", "Libraries\DoktorHansen.Common\DoktorHansen.Common.csproj", "{34B2624C-FBD8-4F1D-AEE2-F3267C2C78FE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{A0E4C58A-A826-4048-A690-F6585D9E9CB9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoktorHansen.Common.Test", "Libraries\DoktorHansen.Common.Test\DoktorHansen.Common.Test.csproj", "{392F1264-4507-46E7-A6C4-67E95A7D0215}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{28C52FC5-932D-4DCF-85C3-20D6E7BFA2BE}"
+	ProjectSection(SolutionItems) = preProject
+		.dockerignore = .dockerignore
+		.gitignore = .gitignore
+		README.md = README.md
+		.editorconfig = .editorconfig
+		dotcover-config.xml = dotcover-config.xml
+		Directory.Build.props = Directory.Build.props
+		Directory.Build.targets = Directory.Build.targets
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoktorHansen.Site.Test", "DoktorHansen.Site.Test\DoktorHansen.Site.Test.csproj", "{7067CB61-212B-4697-BAB9-91EB8E6A8281}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{8AE807C2-2728-43A1-ACBE-A7F5AFE496BF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoktorHansen.WebInfra", "Libraries\DoktorHansen.WebInfra\DoktorHansen.WebInfra.csproj", "{43D7515B-A9E9-42C7-B945-68DECF828EA5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{12A9BFE9-81AF-4E11-829A-71145030EB9F}"
+    ProjectSection(SolutionItems) = preProject
+        docs\api-doc-style.md = docs\api-doc-style.md
+        docs\authentication.md = docs\authentication.md
+        docs\development-only-endpoints.md = docs\development-only-endpoints.md
+        docs\navigation.md = docs\navigation.md
+        docs\programing-guidelines.md = docs\programing-guidelines.md
+        docs\swagger-devonly-filter.md = docs\swagger-devonly-filter.md
+        docs\swagger-devonly-quickstart.md = docs\swagger-devonly-quickstart.md
+        docs\swagger-setup.md = docs\swagger-setup.md
+        docs\testing-controller-pattern.md = docs\testing-controller-pattern.md
+    EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DoktorHansen.WebInfra.Test", "Libraries\DoktorHansen.WebInfra.Test\DoktorHansen.WebInfra.Test.csproj", "{1FB19E6B-76B8-415D-9A17-5991C4A9EB5B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{73291A1F-BE8B-4C1D-88AF-5B6B76ACB3F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73291A1F-BE8B-4C1D-88AF-5B6B76ACB3F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73291A1F-BE8B-4C1D-88AF-5B6B76ACB3F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73291A1F-BE8B-4C1D-88AF-5B6B76ACB3F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{34B2624C-FBD8-4F1D-AEE2-F3267C2C78FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34B2624C-FBD8-4F1D-AEE2-F3267C2C78FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34B2624C-FBD8-4F1D-AEE2-F3267C2C78FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34B2624C-FBD8-4F1D-AEE2-F3267C2C78FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{392F1264-4507-46E7-A6C4-67E95A7D0215}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{392F1264-4507-46E7-A6C4-67E95A7D0215}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{392F1264-4507-46E7-A6C4-67E95A7D0215}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{392F1264-4507-46E7-A6C4-67E95A7D0215}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7067CB61-212B-4697-BAB9-91EB8E6A8281}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7067CB61-212B-4697-BAB9-91EB8E6A8281}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7067CB61-212B-4697-BAB9-91EB8E6A8281}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7067CB61-212B-4697-BAB9-91EB8E6A8281}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43D7515B-A9E9-42C7-B945-68DECF828EA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43D7515B-A9E9-42C7-B945-68DECF828EA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43D7515B-A9E9-42C7-B945-68DECF828EA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43D7515B-A9E9-42C7-B945-68DECF828EA5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1FB19E6B-76B8-415D-9A17-5991C4A9EB5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1FB19E6B-76B8-415D-9A17-5991C4A9EB5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1FB19E6B-76B8-415D-9A17-5991C4A9EB5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1FB19E6B-76B8-415D-9A17-5991C4A9EB5B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{34B2624C-FBD8-4F1D-AEE2-F3267C2C78FE} = {7EA8E1E8-5676-4D25-AB05-C257C773A147}
+		{A0E4C58A-A826-4048-A690-F6585D9E9CB9} = {7EA8E1E8-5676-4D25-AB05-C257C773A147}
+		{392F1264-4507-46E7-A6C4-67E95A7D0215} = {A0E4C58A-A826-4048-A690-F6585D9E9CB9}
+		{7067CB61-212B-4697-BAB9-91EB8E6A8281} = {8AE807C2-2728-43A1-ACBE-A7F5AFE496BF}
+		{43D7515B-A9E9-42C7-B945-68DECF828EA5} = {7EA8E1E8-5676-4D25-AB05-C257C773A147}
+		{1FB19E6B-76B8-415D-9A17-5991C4A9EB5B} = {A0E4C58A-A826-4048-A690-F6585D9E9CB9}
+	EndGlobalSection
+EndGlobal

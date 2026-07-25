@@ -1,0 +1,19 @@
+﻿@using DoktorHansen.Site.Services.Ui
+
+@inject IPromptInfoProvider PromptInfoProvider
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Home";
+
+    var prompt = PromptInfoProvider.Get(Context);
+}
+
+<div class="text-center">
+    <h2 class="text-3xl font-bold text-indigo-600 dark:text-indigo-400">
+        Welcome to @prompt.HostLabel
+    </h2>
+    <p class="mt-4 text-lg text-zinc-600 dark:text-zinc-300">
+        If you can see this, Tailwind and the new layout are working 🎉
+    </p>
+</div>

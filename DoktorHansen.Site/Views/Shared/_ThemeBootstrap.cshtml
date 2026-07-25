@@ -1,0 +1,29 @@
+@*
+    Anti-FOUC theme bootstrap. Rendered inline in <head> BEFORE the stylesheet
+    so data-theme/dark are set before first paint. Kept in a partial so the
+    main layout and the error layout share one copy.
+
+    Resolves family + mode from separate localStorage keys, migrating the legacy
+    single `themeName` key if present. Falls back to prefers-color-scheme for mode.
+    Interactive changes live in wwwroot/js/site.js.
+*@
+<script>
+    (function () {
+        var FAMILIES = ['solarized', 'gruvbox', 'catppuccin', 'everforest'];
+
+        var legacy = localStorage.getItem('themeName'); // e.g. "solarized-dark"
+        var legacyFamily = legacy ? legacy.replace(/-(light|dark)$/, '') : null;
+        var legacyMode = legacy && /-dark$/.test(legacy) ? 'dark' : (legacy ? 'light' : null);
+
+        var family = localStorage.getItem('themeFamily') || legacyFamily || 'solarized';
+        if (FAMILIES.indexOf(family) === -1) family = 'solarized';
+
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = localStorage.getItem('themeMode') || legacyMode || (prefersDark ? 'dark' : 'light');
+        if (mode !== 'dark' && mode !== 'light') mode = 'light';
+
+        var html = document.documentElement;
+        html.dataset.theme = family + '-' + mode;
+        html.classList.toggle('dark', mode === 'dark');
+    })();
+</script>

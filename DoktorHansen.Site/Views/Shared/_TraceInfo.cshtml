@@ -1,0 +1,11 @@
+@model DoktorHansen.Site.Models.ErrorViewModel
+
+<p class="mt-2">
+    <strong>Trace ID:</strong>
+    <span id="trace-id" class="ml-1 select-all">@Model.TraceId</span>
+    <button type="button"
+            class="ml-2 inline-flex items-center rounded-md border border-zinc-300 px-3 py-1.5 text-sm hover:bg-zinc-100 dark:border-zinc-600 dark:hover:bg-zinc-700"
+            onclick="copyTraceId()">
+        Copy
+    </button>
+</p>

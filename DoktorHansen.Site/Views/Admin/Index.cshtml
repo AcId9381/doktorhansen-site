@@ -1,0 +1,36 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Admin";
+}
+
+<section class="mx-auto max-w-3xl">
+    <header class="border-b border-chrome pb-4">
+        <h1 class="text-3xl font-bold text-indigo-600 dark:text-indigo-400">Admin</h1>
+        <p class="mt-2 text-muted">
+            Administrator dashboard. Only users with the <span class="font-mono text-body">Admin</span> role can see this page.
+        </p>
+    </header>
+
+    @* Placeholder sections — real admin tooling will grow into these. *@
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-chrome p-4">
+            <h2 class="font-semibold text-body">Users &amp; roles</h2>
+            <p class="mt-1 text-sm text-muted">Coming soon.</p>
+        </div>
+        <div class="mt-4 rounded-xl border border-chrome p-4">
+            <h2 class="font-semibold text-body">Diagnostics</h2>
+            <p class="mt-1 text-sm text-muted">Coming soon.</p>
+        </div>
+    </div>
+
+    <div class="mt-6 border-t border-chrome pt-6">
+        <h2 class="font-semibold text-body">Developer tools</h2>
+        <p class="mt-1 text-sm text-muted">Trigger the error pipeline to verify the 500 page (Development only).</p>
+        <div class="mt-3">
+            <a href="/error/test/500"
+               class="inline-block rounded-lg bg-red-600 px-4 py-2 text-white shadow hover:bg-red-700 transition-colors">
+                Trigger 500 Error
+            </a>
+        </div>
+    </div>
+</section>

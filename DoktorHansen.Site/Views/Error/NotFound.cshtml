@@ -1,0 +1,24 @@
+@model DoktorHansen.Site.Models.ErrorViewModel
+@{
+    Layout = "_ErrorLayout";
+    ViewData["Title"] = "Page Not Found";
+}
+
+@await Html.PartialAsync("Icons/_NotFound")
+
+<h1 class="text-2xl font-semibold text-body">Page Not Found</h1>
+<p class="mt-1 text-muted">The page you are looking for doesn’t exist.</p>
+
+@if (Model.ShowDetails)
+{
+    <div class="mt-6">
+        <h2 class="mb-2 text-lg font-medium">Technical details</h2>
+        <dl class="space-y-1 text-sm">
+            <div><dt class="inline font-medium">Status Code:</dt> <dd class="inline">@Model.StatusCode</dd></div>
+            <div><dt class="inline font-medium">Request Path:</dt> <dd class="inline break-all">@Model.RequestPath</dd></div>
+            <div><dt class="inline font-medium">Query:</dt> <dd class="inline break-all">@Model.QueryString</dd></div>
+            @await Html.PartialAsync("_TraceInfo", Model)
+            <div><dt class="inline font-medium">Timestamp (UTC):</dt> <dd class="inline">@Model.TimeStamp</dd></div>
+        </dl>
+    </div>
+}

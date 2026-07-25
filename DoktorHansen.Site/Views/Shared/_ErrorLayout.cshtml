@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewData["Title"] ?? "Error") - Doktor Hansen</title>
+
+    <partial name="_ThemeBootstrap" />
+
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+</head>
+<body class="bg-page text-body transition-colors duration-200">
+<main class="container mx-auto px-4 py-12">
+    <div class="mx-auto max-w-4xl rounded-2xl bg-card p-8 shadow-lg ring-1 ring-chrome text-body">
+        @RenderBody()
+    </div>
+</main>
+
+<div id="toast-region" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script src="~/js/error.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

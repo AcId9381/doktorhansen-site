@@ -1,0 +1,39 @@
+<Project>
+    <!-- Solution-wide .NET target and C# language version. Bump here once
+         instead of in every .csproj. -->
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>14.0</LangVersion>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <EnableRepoTestAnalyzers Condition="'$(EnableRepoTestAnalyzers)'==''">true</EnableRepoTestAnalyzers>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <IsLikelyTestProject>false</IsLikelyTestProject>
+
+        <IsLikelyTestProject Condition="'$(IsTestProject)'=='true'">true</IsLikelyTestProject>
+
+        <IsLikelyTestProject Condition="
+        '$(IsLikelyTestProject)'!='true' and
+        $([System.String]::Copy('$(MSBuildProjectName)').EndsWith('Tests'))
+      ">true</IsLikelyTestProject>
+
+        <IsLikelyTestProject Condition="
+        '$(IsLikelyTestProject)'!='true' and
+        $([System.String]::Copy('$(MSBuildProjectName)').EndsWith('.Test'))
+      ">true</IsLikelyTestProject>
+
+        <IsLikelyTestProject Condition="
+        '$(IsLikelyTestProject)'!='true' and
+        $([System.String]::Copy('$(MSBuildProjectName)').Contains('Test'))
+      ">true</IsLikelyTestProject>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(EnableRepoTestAnalyzers)'=='true' and '$(IsLikelyTestProject)'=='true'">
+        <PackageReference Include="xunit.analyzers" Version="1.*" PrivateAssets="all" />
+        <PackageReference Include="FluentAssertions.Analyzers" Version="0.*" PrivateAssets="all" />
+        <PackageReference Include="NSubstitute.Analyzers.CSharp" Version="1.*" PrivateAssets="all" />
+    </ItemGroup>
+</Project>

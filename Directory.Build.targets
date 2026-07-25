@@ -1,0 +1,19 @@
+<Project>
+    <Target Name="GenerateExcludeFromCoverage"
+            BeforeTargets="BeforeCompile"
+            Condition="'$(IsLikelyTestProject)'=='true'">
+
+        <PropertyGroup>
+            <_ExcludeFromCoverageFile>$(IntermediateOutputPath)ExcludeFromCoverage.g.cs</_ExcludeFromCoverageFile>
+        </PropertyGroup>
+
+        <WriteLinesToFile
+            File="$(_ExcludeFromCoverageFile)"
+            Overwrite="true"
+            Lines="using System.Diagnostics.CodeAnalysis%3b;[assembly: ExcludeFromCodeCoverage()];" />
+
+        <ItemGroup>
+            <Compile Include="$(_ExcludeFromCoverageFile)" />
+        </ItemGroup>
+    </Target>
+</Project>

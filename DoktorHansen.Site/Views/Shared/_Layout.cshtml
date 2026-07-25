@@ -1,0 +1,127 @@
+﻿@using DoktorHansen.Site.Services.Ui
+@using Microsoft.AspNetCore.Hosting
+
+@inject IWebHostEnvironment Env
+@inject IPromptInfoProvider PromptInfoProvider
+
+@{
+  var prompt = PromptInfoProvider.Get(Context);
+}
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>@ViewData["Title"] - @prompt.HostLabel</title>
+  
+  <partial name="_ThemeBootstrap"/>
+
+  <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true"/>
+  @if (!Env.IsProduction())
+  {
+    <meta name="robots" content="noindex,nofollow"/>
+  }
+</head>
+<body class="flex min-h-screen flex-col bg-page text-body transition-colors duration-200">
+
+<header class="sticky top-0 z-50 bg-header shadow-lg border-b border-chrome">
+  <div class="mx-auto max-w-7xl h-12 sm:h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+    <!-- Bash-style prompt -->
+    <div class="min-w-0 font-mono text-sm md:text-base overflow-x-auto whitespace-nowrap pr-3">
+      <span class="prompt-symbol">[</span><span
+        class="prompt-user">@prompt.User</span><span
+        class="prompt-symbol">@@</span><span
+        class="prompt-host">@prompt.HostLabel</span>&nbsp;<span
+        class="prompt-path" title="@prompt.RawPath">@prompt.Path</span><span
+        class="prompt-symbol">]$</span>
+    </div>
+
+    <!-- Role-aware primary navigation (filtered against the current principal) -->
+    <div class="shrink-0 px-3">
+      <vc:nav-menu/>
+    </div>
+
+    <div class="ml-3 shrink-0 flex items-center gap-3">
+      @{
+        var authReturnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+      }
+      @if (User.Identity?.IsAuthenticated == true)
+      {
+        <span class="hidden sm:inline font-mono text-xs text-muted whitespace-nowrap" title="Signed in">
+          @User.Identity!.Name
+        </span>
+        <form asp-controller="Auth" asp-action="Logout" method="post">
+          <input type="hidden" name="returnUrl" value="@authReturnUrl"/>
+          <button type="submit" class="font-mono text-xs text-muted hover:text-body">logout</button>
+        </form>
+      }
+      else
+      {
+        // Development signs in via the [DevelopmentOnly] stub; elsewhere the
+        // challenge path kicks off the OpenID Connect flow (see AuthController).
+        var loginPath = Env.IsDevelopment() ? "/auth/login" : "/auth/challenge";
+        <a href="@loginPath?returnUrl=@Uri.EscapeDataString(authReturnUrl)"
+           class="font-mono text-xs text-muted hover:text-body">login</a>
+      }
+
+      @if (Env.IsDevelopment())
+      {
+        // Dev-only role switcher: the stub login can sign in as any tier so the
+        // role-aware nav / 403 behaviours can be checked by hand. Not rendered
+        // outside Development (where /auth/login is a 404 anyway).
+        <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-wide text-muted/70"
+              title="Dev-only: sign in as a role">dev</span>
+        <a href="/auth/login?role=Admin&returnUrl=@Uri.EscapeDataString(authReturnUrl)"
+           class="font-mono text-xs text-muted hover:text-body" title="Sign in as Admin">admin</a>
+        <a href="/auth/login?role=User&returnUrl=@Uri.EscapeDataString(authReturnUrl)"
+           class="font-mono text-xs text-muted hover:text-body" title="Sign in as non-admin User">user</a>
+      }
+
+      <button id="theme-toggle"
+              class="flex h-8 w-8 items-center justify-center rounded-md hover:bg-black/10 dark:hover:bg-white/10"
+              aria-label="Toggle theme">
+        <!-- Sun (visible in light; hidden in dark) -->
+        <svg class="h-5 w-5 text-yellow-500 inline dark:hidden" viewBox="0 0 20 20" fill="currentColor"
+             aria-hidden="true">
+          <path
+            d="M10 2.5a.75.75 0 01.75.75V5a.75.75 0 01-1.5 0V3.25A.75.75 0 0110 2.5zm0 12a.75.75 0 01.75.75V17a.75.75 0 01-1.5 0v-1.75A.75.75 0 0110 14.5zM4.03 4.03a.75.75 0 011.06 0L6.4 5.34a.75.75 0 11-1.06 1.06L4.03 5.09a.75.75 0 010-1.06zm9.66 9.66a.75.75 0 011.06 0l1.31 1.31a.75.75 0 11-1.06 1.06l-1.31-1.31a.75.75 0 010-1.06zM2.5 10a.75.75 0 01.75-.75H5a.75.75 0 010 1.5H3.25A.75.75 0 012.5 10zm12 0a.75.75 0 01.75-.75H17a.75.75 0 010 1.5h-1.75A.75.75 0 0114.5 10zM4.03 15.97a.75.75 0 011.06 0l1.31 1.31a.75.75 0 11-1.06 1.06l-1.31-1.31a.75.75 0 010-1.06zM13.69 4.31a.75.75 0 011.06 0l1.31 1.31a.75.75 0 11-1.06 1.06L13.69 5.37a.75.75 0 010-1.06zM10 6a4 4 0 100 8 4 4 0 000-8z"/>
+        </svg>
+        <!-- Moon (hidden in light; visible in dark) -->
+        <svg class="hidden h-5 w-5 text-zinc-200 dark:inline" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M17.293 13.293A8 8 0 116.707 2.707a.75.75 0 01.93.93A6.5 6.5 0 1016.364 12.5a.75.75 0 01.93.793z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main role="main" class="flex-1 flex">
+  <div class="mx-auto flex-1 flex flex-col max-w-5xl px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex-1 min-h-[20rem] rounded-2xl bg-card shadow-lg ring-1 ring-chrome p-6 sm:p-8">
+      @RenderBody()
+    </div>
+  </div>
+</main>
+
+<footer class="bg-footer border-t border-chrome">
+  <div class="mx-auto max-w-7xl h-12 sm:h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-between text-sm text-muted">
+    <span>&copy; @DateTime.UtcNow.Year · DoktorHansen</span>
+    <label class="flex items-center gap-2 font-mono text-xs whitespace-nowrap">
+      <span class="prompt-path">theme</span>
+      <select id="theme-family"
+              class="rounded-md border border-chrome bg-header text-body px-2 py-1 text-xs focus:outline-none focus:ring-1 ring-chrome"
+              aria-label="Theme family">
+        <option value="solarized">Solarized</option>
+        <option value="gruvbox">Gruvbox</option>
+        <option value="catppuccin">Catppuccin</option>
+        <option value="everforest">Everforest</option>
+      </select>
+    </label>
+  </div>
+</footer>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
