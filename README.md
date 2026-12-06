@@ -1,6 +1,6 @@
 # DoktorHansen.Site
 
-A personal website and portfolio project — the code behind **[doktorhansen.dev](https://doktorhansen.dev)**.
+A personal website and portfolio project — the code behind **[doktorhansen.net](https://doktorhansen.net)**.
 
 Built end to end to keep my backend / full-stack and DevOps skills sharp: a **.NET 10 / C# 14** ASP.NET Core app with real authentication, role-based access, a full test suite, and a self-hosted CI/CD deployment.
 
@@ -28,13 +28,13 @@ Built end to end to keep my backend / full-stack and DevOps skills sharp: a **.N
 
 ## Testing
 
-A two-layer strategy: fast **controller unit tests** (mocked dependencies, asserting view models and branching) plus **integration tests** via `WebApplicationFactory` with a fake auth handler to drive anonymous / authenticated / role-based paths end to end — around **100 tests** in total.
+A two-layer strategy: fast **controller unit tests** (mocked dependencies, asserting view models and branching) plus **integration tests** via `WebApplicationFactory` with a fake auth handler to drive anonymous / authenticated / role-based paths end to end — around **200 tests** in total.
 
 ## CI/CD & hosting
 
 - **CI** — GitHub Actions builds and runs the full suite on every push (`.github/workflows/ci.yml`).
 - **Containerized** — a multi-stage `Dockerfile` produces the runtime image.
-- **Self-hosted** — the live site runs in a **k3s** cluster on a Raspberry Pi, behind Traefik with automatic TLS (cert-manager + Let's Encrypt); releases are promoted from dev to prod by moving container-image tags. *(The exact manifests live in the private repo.)*
+- **Self-hosted** — the live site runs in a self-managed **k3s** cluster on a cloud VPS, behind Traefik with automatic TLS (cert-manager + Let's Encrypt), with a Raspberry Pi cluster for development; releases are promoted from dev to prod by moving container-image tags. *(The exact manifests live in the private repo.)*
 
 ## Running locally
 
@@ -48,4 +48,4 @@ In Development, sign in via the stub at `/auth/login` (add `?role=User` for a no
 
 ---
 
-Live at **[doktorhansen.dev](https://doktorhansen.dev)** · more about me on **[LinkedIn](https://www.linkedin.com/in/mhansen90/)**
+Live at **[doktorhansen.net](https://doktorhansen.net)** · more about me on **[LinkedIn](https://www.linkedin.com/in/mhansen90/)**
